@@ -4,43 +4,43 @@ Streamlit Multi-Page Application Entry Point
 
 File: app/main.py
 
-Run with:
-  streamlit run app/main.py
+IMPORTANT: Run from the ROOT Cropify/ folder, not from inside app/
+  CORRECT:  streamlit run app/main.py      (run from Cropify/)
+  WRONG:    streamlit run main.py           (run from Cropify/app/)
 
-Pages:
-  1. Crop Advisor       (Module 1 — Classification)
-  2. Fertilizer Advisor (Module 2 — Classification)
-  3. Yield Predictor    (Module 3 — Regression)
-  4. Disease Detector   (Module 4 — CNN)
-  5. Weather Advisory   (Module 5 — Clustering)
+Why imports say "from pages" not "from app.pages":
+  main.py lives inside app/ folder.
+  Python sees app/ as the working context.
+  So pages/ is a direct neighbor, not app.pages.
 """
+
+import sys
+import os
+
+# Fix Python path so all module imports work correctly
+# Adds the Cropify/ root folder to sys.path
+# This lets preprocessing.py do "from modules.crop.preprocessing import ..."
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 import streamlit as st
 
-# ── Page Configuration (must be FIRST streamlit command) ─────────────────────
+# Page Configuration (must be FIRST streamlit command)
 st.set_page_config(
-    page_title  = "Cropify — Intelligent Crop Advisory",
-    page_icon   = "🌾",
-    layout      = "wide",
-    initial_sidebar_state = "expanded"
+    page_title="Cropify — Intelligent Crop Advisory",
+    page_icon="🌾",
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-# ── Custom CSS for minor styling tweaks ──────────────────────────────────────
-st.markdown("""
-<style>
-    .sidebar .sidebar-content { background-color: #f8fdf4; }
-    .stButton > button { border-radius: 8px; }
-    .stMetric { background: #f0f7ea; border-radius: 8px; padding: 8px; }
-</style>
-""", unsafe_allow_html=True)
-
-# ── Sidebar navigation ────────────────────────────────────────────────────────
+# Sidebar navigation
 with st.sidebar:
     st.markdown("# 🌾 Cropify")
     st.markdown("*Intelligent Agricultural Advisory*")
     st.markdown("---")
 
-    page = st.radio(
+    page = st.sidebar.radio(
         "Navigate to:",
         options=[
             "🌾 Crop Advisor",
@@ -63,23 +63,26 @@ with st.sidebar:
     st.caption("COMSATS Institute — BS(SE) Semester 6")
     st.caption("Machine Learning (CSC354)")
 
-# ── Route to selected page ────────────────────────────────────────────────────
+# Route to selected page
+# NOTE: Import paths use "from pages.xxx" NOT "from app.pages.xxx"
+# because main.py is already inside the app/ folder.
+
 if page == "🌾 Crop Advisor":
-    from app.pages import crop_page
+    from pages import crop_page
     crop_page.run()
 
 elif page == "🧪 Fertilizer Advisor":
-    st.title("🧪 Fertilizer Advisor")
-    st.info("Module 2 — Built by Member 2. Import and call fertilizer_page.run() here.")
+    from pages import fertilizer_page
+    fertilizer_page.run()
 
 elif page == "📈 Yield Predictor":
     st.title("📈 Yield Predictor")
-    st.info("Module 3 — Built by Member 3. Import and call yield_page.run() here.")
+    st.info("Module 3 — Coming soon. Run modules/yield/train.py first.")
 
 elif page == "🍃 Disease Detector":
     st.title("🍃 Disease Detector")
-    st.info("Module 4 — Built by Member 4. Import and call disease_page.run() here.")
+    st.info("Module 4 — Coming soon. Run modules/disease/train.py first.")
 
 elif page == "☁️ Weather Advisory":
     st.title("☁️ Weather Advisory")
-    st.info("Module 5 — Built by Member 5. Import and call weather_page.run() here.")
+    st.info("Module 5 — Coming soon. Run modules/weather/train.py first.")

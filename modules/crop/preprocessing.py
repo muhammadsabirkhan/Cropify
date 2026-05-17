@@ -70,7 +70,7 @@ def preprocess(csv_path: str = CSV_PATH):
     missing_before = df[FEATURE_COLS].isnull().sum().sum()
     for col in FEATURE_COLS:
         median_val = df[col].median()
-        df[col].fillna(median_val, inplace=True)
+        df[col] = df[col].fillna(median_val)   # Fixed: no inplace on chained access
     print(f"[Step 2] Filled {missing_before} missing values with column medians")
 
     # ─────────────────────────────────────────────────────────────────────────

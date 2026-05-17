@@ -1,4 +1,3 @@
-
 """
 Module 1 — Crop Recommendation
 Step 5: Model Training & Hyperparameter Tuning
@@ -53,9 +52,8 @@ def train_all_models():
     models = {
         'Logistic Regression': LogisticRegression(
             max_iter=1000,
-            multi_class='multinomial',
-            solver='lbfgs',
-            random_state=42
+            solver='lbfgs',        # lbfgs handles multiclass automatically
+            random_state=42        # multi_class removed in sklearn 1.5+
         ),
 
         'Random Forest': RandomForestClassifier(
