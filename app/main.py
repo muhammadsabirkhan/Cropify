@@ -76,8 +76,8 @@ elif page == "🧪 Fertilizer Advisor":
     fertilizer_page.run()
 
 elif page == "📈 Yield Predictor":
-    st.title("📈 Yield Predictor")
-    st.info("Module 3 — Coming soon. Run modules/yield/train.py first.")
+    from pages import yield_page
+    yield_page.run()
 
 elif page == "🍃 Disease Detector":
     st.title("🍃 Disease Detector")
