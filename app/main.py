@@ -26,6 +26,44 @@ if ROOT_DIR not in sys.path:
 
 import streamlit as st
 
+
+def apply_transition_styles() -> None:
+    """Add subtle entrance and hover transitions for page switches."""
+
+    st.markdown(
+        """
+        <style>
+            .stApp .main .block-container {
+                animation: cropifyPageFade 220ms ease-out;
+            }
+
+            .stApp .main .block-container > div {
+                transition: opacity 180ms ease, transform 180ms ease;
+            }
+
+            .stSidebar [data-testid="stRadio"] label {
+                transition: background-color 160ms ease, transform 160ms ease, color 160ms ease;
+            }
+
+            .stSidebar [data-testid="stRadio"] label:hover {
+                transform: translateX(2px);
+            }
+
+            @keyframes cropifyPageFade {
+                from {
+                    opacity: 0;
+                    transform: translateY(8px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
 # Page Configuration (must be FIRST streamlit command)
 st.set_page_config(
     page_title="Cropify — Intelligent Crop Advisory",
@@ -33,6 +71,8 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+apply_transition_styles()
 
 # Sidebar navigation
 with st.sidebar:
@@ -80,9 +120,9 @@ elif page == "📈 Yield Predictor":
     yield_page.run()
 
 elif page == "🍃 Disease Detector":
-    st.title("🍃 Disease Detector")
-    st.info("Module 4 — Coming soon. Run modules/disease/train.py first.")
+    from pages import page4_disease
+    page4_disease.run()
 
 elif page == "☁️ Weather Advisory":
-    st.title("☁️ Weather Advisory")
-    st.info("Module 5 — Coming soon. Run modules/weather/train.py first.")
+    from pages import page5_weather
+    page5_weather.run()
